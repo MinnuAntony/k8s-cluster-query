@@ -1,0 +1,8 @@
+Flask
+python-dotenv
+kubernetes
+requests
+langchain      # you might have a specific langchain version
+boto3
+langgraph
+langchain_core
