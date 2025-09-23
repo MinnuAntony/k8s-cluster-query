@@ -2,7 +2,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: k8s-query-service
-  namespace: k8s-query
 spec:
   selector:
     app: k8s-query

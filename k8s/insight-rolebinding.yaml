@@ -14,7 +14,6 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: k8s-query-sa
-    namespace: k8s-query
 roleRef:
   kind: ClusterRole
   name: k8s-query-read
