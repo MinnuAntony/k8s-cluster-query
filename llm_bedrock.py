@@ -6,11 +6,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
-BEDROCK_MODEL_ID = os.getenv(
-    "BEDROCK_MODEL_ID",
-    "anthropic.claude-3-haiku-20240307-v1:0"  # default model
-)
+AWS_REGION = "us-east-1"
+BEDROCK_MODEL_ID = "anthropic.claude-3-haiku-20240307-v1:0"
 
 def bedrock_invoke(prompt, model_id=None, max_tokens=512):
     """
@@ -18,7 +15,12 @@ def bedrock_invoke(prompt, model_id=None, max_tokens=512):
     Supports Anthropic Claude-style models.
     """
     model = model_id or BEDROCK_MODEL_ID
-    client = boto3.client("bedrock-runtime", region_name=AWS_REGION)
+    client = boto3.client(
+        "bedrock-runtime",
+        region_name=AWS_REGION,
+        aws_access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
+        aws_secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY")
+    )
 
     # For Anthropic models, the correct request schema uses "messages"
     payload = {

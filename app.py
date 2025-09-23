@@ -4,10 +4,11 @@ from flask import Flask, render_template, request, jsonify
 from dotenv import load_dotenv
 from k8s_client import list_pods, list_services, list_deployments
 from graph import build_graph
+from flask_cors import CORS
 
 load_dotenv()
 app = Flask(__name__, static_folder="static", template_folder="templates")
-
+CORS(app)
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -38,5 +39,5 @@ def api_query():
     return jsonify({"answer": result["answer"]})
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
 

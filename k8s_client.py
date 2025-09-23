@@ -11,7 +11,7 @@ def load_kube_config():
     kubeconfig = os.getenv("KUBECONFIG")
     try:
         if kubeconfig:
-            config.load_kube_config(config_file=kubeconfig)
+            config.load_kube_config()
         else:
             # try default kubeconfig (e.g. ~/.kube/config)
             try:

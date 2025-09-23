@@ -1,8 +1,8 @@
-Flask
-python-dotenv
+flask
+flask-cors
 kubernetes
 requests
-langchain      # you might have a specific langchain version
+langchain
 boto3
 langgraph
 langchain_core
