@@ -1,7 +1,7 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: insight-read
+  name: k8s-query-read
 rules:
   - apiGroups: ["*"]
     resources: ["*"]
@@ -10,12 +10,12 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: insight-read-binding
+  name: k8s-query-read-binding
 subjects:
   - kind: ServiceAccount
-    name: insight-sa
-    namespace: insight
+    name: k8s-query-sa
+    namespace: k8s-query
 roleRef:
   kind: ClusterRole
-  name: insight-read
+  name: k8s-query-read
   apiGroup: rbac.authorization.k8s.io
