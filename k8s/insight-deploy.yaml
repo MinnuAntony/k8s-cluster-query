@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-query
+  labels:
+    app: k8s-query
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8s-query
+  template:
+    metadata:
+      labels:
+        app: k8s-query
+    spec:
+      serviceAccountName: k8s-query-sa
+      containers:
+        - name: k8s-query
+          image: minnuantony/k8s-query:latest
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: aws-credentials
+                  key: aws-access-key
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aws-credentials
+                  key: aws-secret-key
